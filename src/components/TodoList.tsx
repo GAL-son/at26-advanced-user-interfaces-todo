@@ -1,4 +1,5 @@
 import React from "react";
+import { List, Typography, Paper } from "@mui/material";
 import { TodoItem } from "./TodoItem";
 import { Todo } from "../types/todo.types";
 
@@ -9,43 +10,31 @@ interface TodoListProps {
 }
 
 export const TodoList: React.FC<TodoListProps> = ({
-    todos,
-    onToggle,
-    onDelete,
+  todos,
+  onToggle,
+  onDelete,
 }) => {
-  const listContainerStyle: React.CSSProperties = {
-    marginTop: "20px",
-    border: "1px solid #ddd",
-    borderRadius: "8px",
-    overflow: "hidden",
-    backgroundColor: "#fff",
-  };
-
-  const emptyStateStyle: React.CSSProperties = {
-    padding: "20px",
-    textAlign: "center",
-    color: "#666",
-    fontStyle: "italic",
-  };
-
   if (todos.length === 0) {
     return (
-      <div style={emptyStateStyle}>
+      <Typography color="text.secondary" textAlign="center" sx={{ mt: 4 }}>
         Twoja lista zadań jest pusta. Odpocznij! ☕
-      </div>
+      </Typography>
     );
   }
 
   return (
-    <div style={listContainerStyle}>
-      {todos.map((todo) => (
-        <TodoItem
-          key={todo.id}
-          todo={todo}
-          onToggle={onToggle}
-          onDelete={onDelete}
-        />
-      ))}
-    </div>
+    <Paper variant="outlined" sx={{ mt: 2, overflow: "hidden" }}>
+      <List disablePadding>
+        {todos.map((todo, idx) => (
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+            onToggle={onToggle}
+            onDelete={onDelete}
+            isLast={idx === todos.length - 1} // Przekazujemy informację o ostatnim elemencie
+          />
+        ))}
+      </List>
+    </Paper>
   );
 };

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTodo, useTheme } from './context/TodoContext';
 import { FilterType } from './types/todo.types';
-import { AddTodoForm } from './components/AddTodoForm';
+import { TodoInput } from './components/TodoInput';
 import { TodoList } from './components/TodoList';
 import { FilterBar } from './components/FilterBar';
 
@@ -62,7 +62,7 @@ const App: React.FC = () => {
           Przełącz na tryb {theme === 'light' ? 'Ciemny' : 'Jasny'}
         </button>
 
-        <AddTodoForm onAdd={handleAdd} />
+        <TodoInput onAdd={handleAdd} />
         
         <FilterBar 
           currentFilter={filter} 

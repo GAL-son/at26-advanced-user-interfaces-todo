@@ -1,3 +1,25 @@
+@import "tailwindcss";
+@theme {
+  /* Kolory dla Tailwinda i MUI */
+  --color-brand-main: #1565C0;
+  --color-brand-light: #1E88E5;
+  --color-brand-dark: #0D47A1;
+  
+  --color-secondary-main: #E65100;
+  --color-secondary-light: #FF8A65;
+  --color-secondary-dark: #BF360C;
+
+  --color-success: #2E7D32;
+  --color-error: #B71C1C;
+  
+  --color-bg-default: #F5F7FA;
+  --color-bg-paper: #FFFFFF;
+
+  /* Promienie i odstępy */
+  --radius-mui-card: 12px;
+  --radius-mui-btn: 8px;
+}
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
