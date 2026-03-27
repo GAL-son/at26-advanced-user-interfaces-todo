@@ -1,0 +1,71 @@
+import React from "react";
+import { useTheme } from "src/context/TodoContext";
+import { Link } from "react-router-dom";
+import {
+  Box,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+  Typography,
+  Divider,
+  IconButton,
+} from "@mui/material";
+
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import DashboardIcon from "@mui/icons-material/Dashboard";
+
+import Brightness4Icon from "@mui/icons-material/Brightness4";
+import Brightness7Icon from "@mui/icons-material/Brightness7";
+
+const drawerWidth = 240;
+
+export const SideBar: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  const menuItems = [
+      { text: "Dashboard", icon: <DashboardIcon />, path: "/dashboard" },
+      { text: "Zadania", icon: <ListAltIcon />, path: "/" },
+    // { text: 'Ustawienia', icon: <SettingsIcon />, path: '/settings' },
+  ];
+
+  return (
+    <Drawer
+      variant="permanent"
+      sx={{
+        width: drawerWidth,
+        flexShrink: 0,
+        "& .MuiDrawer-paper": {
+          width: drawerWidth,
+          boxSizing: "border-box",
+        },
+      }}
+    >
+      <Toolbar>
+        <Typography variant="h6" fontWeight={700}>
+          TodoApp
+        </Typography>
+      </Toolbar>
+      <Divider />
+      <List>
+        {menuItems.map((item) => (
+          <ListItem key={item.text} disablePadding>
+            <ListItemButton component={Link} to={item.path}>
+              <ListItemIcon>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.text} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+      <Box sx={{ mt: "auto", p: 2, textAlign: "center" }}>
+        <IconButton
+          onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+        >
+          {theme === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+        </IconButton>
+      </Box>
+    </Drawer>
+  );
+};
