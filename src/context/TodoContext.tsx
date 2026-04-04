@@ -4,9 +4,12 @@ import React, {
   useReducer,
   useState,
   ReactNode,
+  useEffect,
 } from "react";
 import { Todo, TodoAction } from "../types/todo.types";
 import { todoReducer } from "../reducers/todoReducer";
+import { getMuiTheme } from "src/theme/muiTheme";
+import { ThemeProvider } from "@mui/material";
 
 interface ThemeContextType {
   theme: "light" | "dark";
@@ -43,7 +46,6 @@ const initialTodos: Todo[] = [
   },
 ];
 
-// --- USER CONTEXT ---
 interface UserContextType {
   userAvatar: string;
   setUserAvatar: (url: string) => void;
@@ -59,13 +61,26 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   const [userAvatar, setUserAvatar] = useState<string>(
     "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
   );
+  const muiTheme = React.useMemo(() => getMuiTheme(theme), [theme]);
+
+  useEffect(() => {
+    console.log("Przełączam klasę CSS na:", theme); // Dodaj tego loga!
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [theme]);
+
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
-      <UserContext.Provider value={{ userAvatar, setUserAvatar }}>
-        <TodoContext.Provider value={{ todos, dispatch }}>
-          {children}
-        </TodoContext.Provider>
-      </UserContext.Provider>
+      <ThemeProvider theme={muiTheme}>
+        <UserContext.Provider value={{ userAvatar, setUserAvatar }}>
+          <TodoContext.Provider value={{ todos, dispatch }}>
+            {children}
+          </TodoContext.Provider>
+        </UserContext.Provider>
+      </ThemeProvider>
     </ThemeContext.Provider>
   );
 };

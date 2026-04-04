@@ -16,12 +16,23 @@
 
   --radius-mui-card: 12px;
   --radius-mui-btn: 8px;
+
+  --color-text-muted: #6B7280;
+}
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  .dark {
+    --color-text-muted: #9CA3AF; 
+    --color-bg-default: #121212;
+    --color-bg-paper: #1E1E1E;
+    --color-text-primary: #FFFFFF;
+    --color-success: #00b709;
+  }
 }
 
 body {
   background-color: var(--color-bg-default);
-  margin: 0;
-  font-family: sans-serif;
+  color: var(--color-text-primary); /* warto dodać taką zmienną */
+  transition: background-color 0.3s ease; /* ładne przejście */
 }
-
-@source "../src/**/*.{ts,tsx}";

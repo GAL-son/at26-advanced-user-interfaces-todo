@@ -1,27 +1,31 @@
 import { createTheme } from '@mui/material/styles';
 
-const muiTheme = createTheme({
+export const getMuiTheme = (mode: 'light' | 'dark') => createTheme({
   palette: {
+    mode,
     primary: {
-      main: '#1565C0', // brand blue
+      main: '#1565C0',
       light: '#1E88E5',
       dark: '#0D47A1',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#E65100', // accent orange
+      main: '#E65100',
       light: '#FF8A65',
       dark: '#BF360C',
     },
     success: { main: '#2E7D32' },
     error: { main: '#B71C1C' },
     background: {
-      default: '#F5F7FA',
-      paper: '#FFFFFF',
+      default: mode === 'light' ? '#F5F7FA' : '#121212',
+      paper: mode === 'light' ? '#FFFFFF' : '#1E1E1E',
     },
+    text: {
+      primary: mode === 'light' ? '#1A1A1A' : '#FFFFFF',
+      secondary: mode === 'light' ? '#666666' : '#AAAAAA',
+    }
   },
   typography: {
-    // Roboto jest domyślny dla MUI, ale dodajemy go jawnie
     fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
     h4: { fontWeight: 700, letterSpacing: '-0.02em' },
     h5: { fontWeight: 600 },
@@ -31,30 +35,23 @@ const muiTheme = createTheme({
   shape: {
     borderRadius: 10,
   },
-  spacing: 8, // 1 unit = 8px
   components: {
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: { 
-          borderRadius: 8, // odpowiada --radius-mui-btn
+          borderRadius: 8,
           paddingLeft: 20, 
           paddingRight: 20 
         },
       },
     },
-    MuiTextField: {
-      defaultProps: { variant: 'outlined', size: 'small' },
-    },
-    MuiCard: {
-      styleOverrides: {
-        root: { 
-          boxShadow: '0 2px 12px rgba(0,0,0,0.08)', 
-          borderRadius: 12 // odpowiada --radius-mui-card
-        },
-      },
-    },
+    MuiPaper: {
+       styleOverrides: {
+         root: {
+           backgroundImage: 'none', 
+         }
+       }
+    }
   },
 });
-
-export default muiTheme;

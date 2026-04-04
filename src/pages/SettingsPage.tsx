@@ -16,24 +16,24 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto py-10 px-6">
       <header className="mb-10">
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+        <h1 className="text-3xl font-extrabold text-text-primary tracking-tight">
           Ustawienia
         </h1>
-        <p className="text-gray-500 mt-2">
+        <p className="text-text-muted mt-2">
           Zarządzaj swoim profilem i wyglądem aplikacji.
         </p>
       </header>
 
       <div className="space-y-8">
         {/* SEKCJA: WYGLĄD */}
-        <section className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <section className="bg-bg-paper rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="p-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-1">Wygląd</h2>
-            <p className="text-sm text-gray-500 mb-6">Wybierz preferowany motyw kolorystyczny.</p>
+            <h2 className="text-lg font-semibold text-text-primary mb-1">Wygląd</h2>
+            <p className="text-sm text-text-muted mb-6">Wybierz preferowany motyw kolorystyczny.</p>
             
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-bg-default rounded-xl">
               <div className="flex flex-col">
-                <span className="font-medium text-gray-700">Tryb ciemny</span>
+                <span className="font-medium text-text-primary">Tryb ciemny</span>
                 <span className="text-xs text-gray-400">Zredukuj zmęczenie oczu w nocy</span>
               </div>
 
@@ -45,7 +45,7 @@ export const SettingsPage: React.FC = () => {
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-bg-paper shadow ring-0 transition duration-200 ease-in-out ${
                     theme === "dark" ? "translate-x-6" : "translate-x-0"
                   }`}
                 />
@@ -55,10 +55,10 @@ export const SettingsPage: React.FC = () => {
         </section>
 
         {/* SEKCJA: PROFIL */}
-        <section className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <section className="bg-bg-paper rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="p-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-1">Profil użytkownika</h2>
-            <p className="text-sm text-gray-500 mb-6">Zmień swoje zdjęcie profilowe za pomocą linku URL.</p>
+            <h2 className="text-lg font-semibold text-text-primary mb-1">Profil użytkownika</h2>
+            <p className="text-sm text-text-muted mb-6">Zmień swoje zdjęcie profilowe za pomocą linku URL.</p>
 
             <div className="flex flex-col md:flex-row items-center gap-8">
               {/* Podgląd Awatara */}
@@ -66,7 +66,7 @@ export const SettingsPage: React.FC = () => {
                 <img
                   src={userAvatar}
                   alt="Profilowe"
-                  className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg ring-1 ring-gray-200"
+                  className="w-24 h-24 rounded-full object-cover border-4 border-bg-paper shadow-lg ring-1 ring-gray-200"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "https://via.placeholder.com/150?text=Error";
                   }}
@@ -82,7 +82,7 @@ export const SettingsPage: React.FC = () => {
               {/* Formularz */}
               <div className="flex-1 w-full space-y-4">
                 <div className="space-y-2">
-                  <label htmlFor="avatar-url" className="text-sm font-semibold text-gray-700">
+                  <label htmlFor="avatar-url" className="text-sm font-semibold text-text-primary">
                     URL zdjęcia profilowego
                   </label>
                   <input
@@ -91,7 +91,7 @@ export const SettingsPage: React.FC = () => {
                     value={avatarInput}
                     onChange={(e) => setAvatarInput(e.target.value)}
                     placeholder="https://example.com/photo.jpg"
-                    className="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-main focus:border-transparent outline-none transition-all text-sm"
+                    className="w-full px-4 py-2.5 bg-bg-default border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-main focus:border-transparent outline-none transition-all text-sm"
                   />
                 </div>
                 <button

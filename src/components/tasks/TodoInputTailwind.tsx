@@ -15,7 +15,7 @@ export const TodoInputTailwind: React.FC<TodoInputProps> = ({ onAdd }) => {
 
   return (
     <div className="mb-6">
-      <h2 className="text-lg font-semibold text-gray-800 mb-2">
+      <h2 className="text-lg font-semibold text-text-primary mb-2 transition-colors">
         Dodaj nowe zadanie
       </h2>
 
@@ -26,13 +26,13 @@ export const TodoInputTailwind: React.FC<TodoInputProps> = ({ onAdd }) => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-main outline-none text-black bg-white"
+          className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-brand-main outline-none text-text-primary bg-bg-paper transition-colors placeholder:text-gray-400"
         />
 
         <button
           onClick={handleSubmit}
           disabled={!title.trim()}
-          className="px-6 py-2 bg-brand-main text-white rounded-lg hover:bg-brand-dark transition-colors"
+          className="px-6 py-2 bg-brand-main text-white rounded-lg hover:bg-brand-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Dodaj
         </button>
