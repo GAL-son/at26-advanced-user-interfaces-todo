@@ -42,7 +42,6 @@ export const TaskTimeline: React.FC = () => {
               variant="body2"
               color="text.secondary"
             >
-              {/* Tutaj można wstawić datę, jeśli ją przechowujesz */}#
               {todos.length - index}
             </TimelineOppositeContent>
 

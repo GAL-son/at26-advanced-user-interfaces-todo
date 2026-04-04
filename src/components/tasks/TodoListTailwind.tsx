@@ -23,7 +23,6 @@ export const TodoListTailwind: React.FC<TodoListProps> = ({
 
   return (
     <div className="mt-4 bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-      {/* divide-y automatycznie dodaje linie między elementami li */}
       <ul className="divide-y divide-gray-200 list-none p-0 m-0">
         {todos.map((todo, idx) => (
           <TodoItemTailwind

@@ -4,10 +4,10 @@ import { SvgIconComponent } from '@mui/icons-material';
 
 interface StatsCardProps {
   title: string;
-  value: string | number; // String na wypadek wartości typu "75%"
+  value: string | number;
   icon: SvgIconComponent;
-  color: string;   // np. "primary.main" lub "success.contrastText"
-  bgColor: string; // np. "primary.light" lub "success.main"
+  color: string;
+  bgColor: string;
 }
 
 export const StatsCard: React.FC<StatsCardProps> = ({ 
@@ -23,7 +23,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
         <Box sx={{ 
           display: 'flex', 
           justifyContent: 'space-between', 
-          alignItems: 'center' // Środkowanie ikony względem tekstu
+          alignItems: 'center'
         }}>
           <Box>
             <Typography variant="body2" color="text.secondary" gutterBottom fontWeight={500}>
@@ -40,7 +40,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
               color: color, 
               width: 48, 
               height: 48,
-              boxShadow: 1 // Delikatny cień dla lepszej głębi
+              boxShadow: 1
             }}
           >
             <Icon fontSize="medium" />

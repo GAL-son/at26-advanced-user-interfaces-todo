@@ -19,12 +19,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onFilterChange,
   activeCount,
 }) => {
-  // Obsługa zmiany (MUI ToggleButton przekazuje event i nową wartość)
   const handleChange = (
     _event: React.MouseEvent<HTMLElement>,
     newFilter: FilterType | null,
   ) => {
-    // null sprawdzamy na wypadek, gdyby użytkownik kliknął w aktualnie wybrany filtr
     if (newFilter !== null) {
       onFilterChange(newFilter);
     }
@@ -40,18 +38,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           py: 2,
         }}
       >
-        {/* Licznik z użyciem Typography */}
         <Typography variant="body2" color="text.secondary">
           Pozostało zadań: <strong>{activeCount}</strong>
         </Typography>
 
-        {/* Grupa przycisków filtrowania */}
         <ToggleButtonGroup
           value={currentFilter}
           exclusive
           onChange={handleChange}
           size="small"
-          color="primary" // Używa koloru brand.500 z muiTheme
+          color="primary"
         >
           <ToggleButton value="all">Wszystkie</ToggleButton>
           <ToggleButton value="active">Aktywne</ToggleButton>
@@ -59,7 +55,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </ToggleButtonGroup>
       </Box>
 
-      {/* Estetyczna linia oddzielająca pod filtrami */}
       <Divider sx={{ mb: 2 }} />
     </Box>
   );

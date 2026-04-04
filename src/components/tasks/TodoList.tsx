@@ -31,7 +31,7 @@ export const TodoList: React.FC<TodoListProps> = ({
             todo={todo}
             onToggle={onToggle}
             onDelete={onDelete}
-            isLast={idx === todos.length - 1} // Przekazujemy informację o ostatnim elemencie
+            isLast={idx === todos.length - 1}
           />
         ))}
       </List>

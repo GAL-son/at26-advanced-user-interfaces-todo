@@ -4,7 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'url';
 import path from 'path';
 
-// Symulacja __dirname dla modułów ES
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -15,7 +14,6 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      // Kluczowe: używamy path.resolve, aby stworzyć pełną ścieżkę systemową
       "src": path.resolve(__dirname, './src'),
     },
   },

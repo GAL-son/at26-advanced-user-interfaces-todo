@@ -32,7 +32,6 @@ export const TodoInputTailwind: React.FC<TodoInputProps> = ({ onAdd }) => {
         <button
           onClick={handleSubmit}
           disabled={!title.trim()}
-          // Używamy zdefiniowanych kolorów: brand-main, brand-dark
           className="px-6 py-2 bg-brand-main text-white rounded-lg hover:bg-brand-dark transition-colors"
         >
           Dodaj

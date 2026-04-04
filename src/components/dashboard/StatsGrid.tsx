@@ -1,5 +1,5 @@
 import React from "react";
-import { Grid } from "@mui/material"; // Używamy Grid2 zgodnie ze standardem MUI v6
+import { Grid } from "@mui/material";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";

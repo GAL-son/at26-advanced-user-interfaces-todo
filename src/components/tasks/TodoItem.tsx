@@ -14,7 +14,7 @@ interface TodoItemProps {
   todo: Todo;
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
-  isLast: boolean; // Dodajemy prop, aby wiedzieć, czy rysować linię (divider)
+  isLast: boolean;
 }
 
 export const TodoItem: React.FC<TodoItemProps> = ({
@@ -25,7 +25,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
 }) => {
   return (
     <ListItem
-      divider={!isLast} // Linia oddzielająca, jeśli to nie jest ostatni element
+      divider={!isLast}
       sx={{
         bgcolor: todo.completed ? 'action.hover' : 'background.paper',
         transition: 'background-color 0.2s',
@@ -51,7 +51,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
       </ListItemIcon>
 
       <ListItemText
-        primary={todo.title} // lub todo.title, zależnie od Twojego interfejsu
+        primary={todo.title}
         sx={{
           textDecoration: todo.completed ? 'line-through' : 'none',
           color: todo.completed ? 'text.disabled' : 'text.primary',

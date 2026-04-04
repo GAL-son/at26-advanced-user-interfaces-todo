@@ -18,8 +18,6 @@
   --radius-mui-btn: 8px;
 }
 
-/* Usuwamy całą resztę (font-family, button, body, h1 itp.) */
-/* Jeśli chcesz tło, użyj zmiennej Tailwinda */
 body {
   background-color: var(--color-bg-default);
   margin: 0;

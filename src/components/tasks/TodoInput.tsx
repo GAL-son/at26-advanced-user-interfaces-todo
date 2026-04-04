@@ -29,7 +29,6 @@ export const TodoInput: React.FC<TodoInputProps> = ({ onAdd }) => {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          // Używamy mniejszego rozmiaru, aby pasował do nowoczesnego UI
           size="small"
         />
 

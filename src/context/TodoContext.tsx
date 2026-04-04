@@ -8,17 +8,12 @@ import React, {
 import { Todo, TodoAction } from "../types/todo.types";
 import { todoReducer } from "../reducers/todoReducer";
 
-// --- SEKCJA: THEME CONTEXT ---
-
 interface ThemeContextType {
   theme: "light" | "dark";
   setTheme: (t: "light" | "dark") => void;
 }
 
-// TODO (5a): utwórz ThemeContext za pomocą createContext
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-// --- SEKCJA: TODO CONTEXT ---
 
 interface TodoContextType {
   todos: Todo[];
@@ -48,19 +43,11 @@ const initialTodos: Todo[] = [
   },
 ];
 
-// --- SEKCJA: COMBINED PROVIDER ---
-
 export const AppProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  // Stan dla motywu (Theme)
   const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  // Stan dla zadań (Todos)
   const [todos, dispatch] = useReducer(todoReducer, initialTodos);
-
-  // TODO (5b): opakuj children w ThemeContext.Provider przekazując { theme, setTheme }
-  // Zagnieżdżamy providery, aby oba stany były dostępne w aplikacji
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
       <TodoContext.Provider value={{ todos, dispatch }}>
@@ -70,9 +57,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   );
 };
 
-// --- SEKCJA: CUSTOM HOOKS ---
-
-// Custom hook dla zadań
 export const useTodoContext = () => {
   const context = useContext(TodoContext);
   if (!context) {
@@ -81,7 +65,6 @@ export const useTodoContext = () => {
   return context;
 };
 
-// TODO (5c): zwróć wynik useContext(ThemeContext)
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
