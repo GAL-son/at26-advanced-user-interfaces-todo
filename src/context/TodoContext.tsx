@@ -73,7 +73,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
 // --- SEKCJA: CUSTOM HOOKS ---
 
 // Custom hook dla zadań
-export const useTodo = () => {
+export const useTodoContext = () => {
   const context = useContext(TodoContext);
   if (!context) {
     throw new Error("useTodo musi być używany wewnątrz AppProvider");

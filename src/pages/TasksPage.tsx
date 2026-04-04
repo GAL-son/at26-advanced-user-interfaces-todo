@@ -1,13 +1,13 @@
 import React, { useState, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
-import { useTodo } from "../context/TodoContext";
+import { useTodoContext } from "../context/TodoContext";
 import { FilterType } from "../types/todo.types";
 import { TodoInput } from "../components/TodoInput";
 import { TodoList } from "../components/TodoList";
 import { FilterBar } from "../components/FilterBar";
 
 export const TasksPage: React.FC = () => {
-  const { todos, dispatch } = useTodo();
+  const { todos, dispatch } = useTodoContext();
   const [filter, setFilter] = useState<FilterType>("all");
 
   const filteredTodos = useMemo(() => {
