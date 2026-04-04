@@ -5,23 +5,16 @@ interface AddTodoFormProps {
 }
 
 export function AddTodoForm({ onAdd }: AddTodoFormProps) {
-  // TODO (1): zadeklaruj stan inputValue za pomocą useState<string>
   const [inputValue, setInputValue] = useState<string>("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // TODO (2): sprawdź, czy inputValue.trim() nie jest pusty
     if (inputValue.trim().length > 0) {
-      // jeśli tak: wywołaj onAdd(inputValue.trim())
       onAdd(inputValue.trim());
-
-      // i zresetuj inputValue do pustego stringa
       setInputValue("");
     }
   };
 
-  // Proste style inline dla zachowania estetyki bez CSS
   const formStyle: React.CSSProperties = {
     display: "flex",
     gap: "8px",

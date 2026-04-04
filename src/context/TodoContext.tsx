@@ -4,21 +4,19 @@ import React, {
   useReducer,
   useState,
   ReactNode,
+  useEffect,
 } from "react";
 import { Todo, TodoAction } from "../types/todo.types";
 import { todoReducer } from "../reducers/todoReducer";
-
-// --- SEKCJA: THEME CONTEXT ---
+import { getMuiTheme } from "src/theme/muiTheme";
+import { ThemeProvider } from "@mui/material";
 
 interface ThemeContextType {
   theme: "light" | "dark";
   setTheme: (t: "light" | "dark") => void;
 }
 
-// TODO (5a): utwórz ThemeContext za pomocą createContext
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-// --- SEKCJA: TODO CONTEXT ---
 
 interface TodoContextType {
   todos: Todo[];
@@ -48,32 +46,46 @@ const initialTodos: Todo[] = [
   },
 ];
 
-// --- SEKCJA: COMBINED PROVIDER ---
+interface UserContextType {
+  userAvatar: string;
+  setUserAvatar: (url: string) => void;
+}
+
+const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  // Stan dla motywu (Theme)
   const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  // Stan dla zadań (Todos)
   const [todos, dispatch] = useReducer(todoReducer, initialTodos);
+  const [userAvatar, setUserAvatar] = useState<string>(
+    "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
+  );
+  const muiTheme = React.useMemo(() => getMuiTheme(theme), [theme]);
 
-  // TODO (5b): opakuj children w ThemeContext.Provider przekazując { theme, setTheme }
-  // Zagnieżdżamy providery, aby oba stany były dostępne w aplikacji
+  useEffect(() => {
+    console.log("Przełączam klasę CSS na:", theme); // Dodaj tego loga!
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [theme]);
+
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
-      <TodoContext.Provider value={{ todos, dispatch }}>
-        {children}
-      </TodoContext.Provider>
+      <ThemeProvider theme={muiTheme}>
+        <UserContext.Provider value={{ userAvatar, setUserAvatar }}>
+          <TodoContext.Provider value={{ todos, dispatch }}>
+            {children}
+          </TodoContext.Provider>
+        </UserContext.Provider>
+      </ThemeProvider>
     </ThemeContext.Provider>
   );
 };
 
-// --- SEKCJA: CUSTOM HOOKS ---
-
-// Custom hook dla zadań
-export const useTodo = () => {
+export const useTodoContext = () => {
   const context = useContext(TodoContext);
   if (!context) {
     throw new Error("useTodo musi być używany wewnątrz AppProvider");
@@ -81,7 +93,6 @@ export const useTodo = () => {
   return context;
 };
 
-// TODO (5c): zwróć wynik useContext(ThemeContext)
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
@@ -89,3 +100,10 @@ export function useTheme() {
   }
   return context;
 }
+
+export const useUser = () => {
+  const context = useContext(UserContext);
+  if (!context)
+    throw new Error("useUser musi być używany wewnątrz UserProvider");
+  return context;
+};
