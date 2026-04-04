@@ -13,22 +13,27 @@ import {
   Typography,
   Divider,
   IconButton,
+  Avatar
 } from "@mui/material";
 
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import DashboardIcon from "@mui/icons-material/Dashboard";
+import SettingsIcon from "@mui/icons-material/Settings";
 
 import Brightness4Icon from "@mui/icons-material/Brightness4";
 import Brightness7Icon from "@mui/icons-material/Brightness7";
+
+import { useUser } from "src/context/TodoContext";
 
 const drawerWidth = 240;
 
 export const SideBar: React.FC = () => {
   const { theme, setTheme } = useTheme();
+  const {userAvatar} = useUser();
   const menuItems = [
       { text: "Dashboard", icon: <DashboardIcon />, path: "/dashboard" },
       { text: "Zadania", icon: <ListAltIcon />, path: "/" },
-    // { text: 'Ustawienia', icon: <SettingsIcon />, path: '/settings' },
+    { text: 'Ustawienia', icon: <SettingsIcon />, path: '/settings' },
   ];
 
   return (
@@ -43,10 +48,12 @@ export const SideBar: React.FC = () => {
         },
       }}
     >
-      <Toolbar>
-        <Typography variant="h6" fontWeight={700}>
-          TodoApp
-        </Typography>
+      <Toolbar className="flex flex-col py-6 gap-2">
+        <Avatar 
+          src={userAvatar} 
+          sx={{ width: 64, height: 64, mb: 1, border: '2px solid #1565C0' }} 
+        />
+        <Typography variant="h6" fontWeight={700}>TodoApp</Typography>
       </Toolbar>
       <Divider />
       <List>
@@ -59,13 +66,13 @@ export const SideBar: React.FC = () => {
           </ListItem>
         ))}
       </List>
-      <Box sx={{ mt: "auto", p: 2, textAlign: "center" }}>
+      {/* <Box sx={{ mt: "auto", p: 2, textAlign: "center" }}>
         <IconButton
           onClick={() => setTheme(theme === "light" ? "dark" : "light")}
         >
           {theme === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
         </IconButton>
-      </Box>
+      </Box> */}
     </Drawer>
   );
 };

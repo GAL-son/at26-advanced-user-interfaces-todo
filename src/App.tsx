@@ -12,6 +12,7 @@ import {
 import { SideBar } from "src/components/SideBar";
 import { TasksPage } from "src/pages/TasksPage";
 import { DashboardPage } from "src/pages/DashboardPage";
+import { SettingsPage } from "./pages/SettingsPage";
 
 const App: React.FC = () => {
   return (
@@ -32,7 +33,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<TasksPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
-            {/* <Route path="/settings" element={<SettingsPage />} /> */}
+            <Route path="/settings" element={<SettingsPage />} />
           </Routes>
         </Box>
       </Box>

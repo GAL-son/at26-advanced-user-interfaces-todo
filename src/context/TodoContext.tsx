@@ -43,16 +43,29 @@ const initialTodos: Todo[] = [
   },
 ];
 
+// --- USER CONTEXT ---
+interface UserContextType {
+  userAvatar: string;
+  setUserAvatar: (url: string) => void;
+}
+
+const UserContext = createContext<UserContextType | undefined>(undefined);
+
 export const AppProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [todos, dispatch] = useReducer(todoReducer, initialTodos);
+  const [userAvatar, setUserAvatar] = useState<string>(
+    "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
+  );
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
-      <TodoContext.Provider value={{ todos, dispatch }}>
-        {children}
-      </TodoContext.Provider>
+      <UserContext.Provider value={{ userAvatar, setUserAvatar }}>
+        <TodoContext.Provider value={{ todos, dispatch }}>
+          {children}
+        </TodoContext.Provider>
+      </UserContext.Provider>
     </ThemeContext.Provider>
   );
 };
@@ -72,3 +85,10 @@ export function useTheme() {
   }
   return context;
 }
+
+export const useUser = () => {
+  const context = useContext(UserContext);
+  if (!context)
+    throw new Error("useUser musi być używany wewnątrz UserProvider");
+  return context;
+};
