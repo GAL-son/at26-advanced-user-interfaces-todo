@@ -8,7 +8,7 @@ import {
   Chip
 } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { Todo } from "../types/todo.types";
+import { Todo } from "../../types/todo.types";
 
 interface TodoItemProps {
   todo: Todo;

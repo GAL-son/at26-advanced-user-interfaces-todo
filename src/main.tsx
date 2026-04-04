@@ -10,6 +10,7 @@ import { AppProvider } from "./context/TodoContext";
 
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import muiTheme from "./theme/muiTheme";
+import './index.css'
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

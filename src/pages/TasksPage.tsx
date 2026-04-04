@@ -1,10 +1,14 @@
 import React, { useState, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
-import { useTodoContext } from "../context/TodoContext";
-import { FilterType } from "../types/todo.types";
-import { TodoInput } from "../components/TodoInput";
-import { TodoList } from "../components/TodoList";
-import { FilterBar } from "../components/FilterBar";
+import { useTodoContext } from "src/context/TodoContext";
+import { FilterType } from "src/types/todo.types";
+
+import { TodoInput } from "src/components/tasks/TodoInput";
+import { TodoList } from "src/components/tasks/TodoList";
+import { FilterBar } from "src/components/tasks/FilterBar";
+
+import { TodoInputTailwind } from "src/components/tasks/TodoInputTailwind";
+import { TodoListTailwind } from "src/components/tasks/TodoListTailwind";
 
 export const TasksPage: React.FC = () => {
   const { todos, dispatch } = useTodoContext();
@@ -33,6 +37,7 @@ export const TasksPage: React.FC = () => {
       </Typography>
 
       <TodoInput onAdd={(title) => dispatch({ type: "ADD", payload: title })} />
+      <TodoInputTailwind onAdd={(title) => dispatch({ type: "ADD", payload: title })} />
 
       <FilterBar
         currentFilter={filter}
@@ -41,6 +46,11 @@ export const TasksPage: React.FC = () => {
       />
 
       <TodoList
+        todos={filteredTodos}
+        onToggle={(id) => dispatch({ type: "TOGGLE", payload: id })}
+        onDelete={(id) => dispatch({ type: "DELETE", payload: id })}
+      />
+      <TodoListTailwind
         todos={filteredTodos}
         onToggle={(id) => dispatch({ type: "TOGGLE", payload: id })}
         onDelete={(id) => dispatch({ type: "DELETE", payload: id })}

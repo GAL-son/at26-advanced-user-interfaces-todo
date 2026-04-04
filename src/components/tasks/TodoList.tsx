@@ -1,7 +1,7 @@
 import React from "react";
 import { List, Typography, Paper } from "@mui/material";
 import { TodoItem } from "./TodoItem";
-import { Todo } from "../types/todo.types";
+import { Todo } from "../../types/todo.types";
 
 interface TodoListProps {
   todos: Todo[];

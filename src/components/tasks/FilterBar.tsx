@@ -6,7 +6,7 @@ import {
   ToggleButtonGroup,
   Divider,
 } from "@mui/material";
-import { FilterType } from "../types/todo.types";
+import { FilterType } from "src/types/todo.types";
 
 interface FilterBarProps {
   currentFilter: FilterType;
