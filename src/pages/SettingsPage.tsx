@@ -4,13 +4,10 @@ import { useUser, useTheme } from "../context/TodoContext"; // Ścieżka do Twoj
 export const SettingsPage: React.FC = () => {
   const { userAvatar, setUserAvatar } = useUser();
   const { theme, setTheme } = useTheme();
-
-  // Lokalny stan dla inputa, żeby nie zmieniać awatara przy każdym kliknięciu klawisza
   const [avatarInput, setAvatarInput] = useState(userAvatar);
 
   const handleSaveAvatar = () => {
     setUserAvatar(avatarInput);
-    // Opcjonalnie: alert lub toast o sukcesie
   };
 
   return (
@@ -25,7 +22,6 @@ export const SettingsPage: React.FC = () => {
       </header>
 
       <div className="space-y-8">
-        {/* SEKCJA: WYGLĄD */}
         <section className="bg-bg-paper rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="p-6">
             <h2 className="text-lg font-semibold text-text-primary mb-1">Wygląd</h2>
@@ -37,7 +33,6 @@ export const SettingsPage: React.FC = () => {
                 <span className="text-xs text-gray-400">Zredukuj zmęczenie oczu w nocy</span>
               </div>
 
-              {/* CUSTOM TOGGLE (Tailwind) */}
               <button
                 onClick={() => setTheme(theme === "light" ? "dark" : "light")}
                 className={`group relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-main focus:ring-offset-2 ${
@@ -54,14 +49,12 @@ export const SettingsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* SEKCJA: PROFIL */}
         <section className="bg-bg-paper rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="p-6">
             <h2 className="text-lg font-semibold text-text-primary mb-1">Profil użytkownika</h2>
             <p className="text-sm text-text-muted mb-6">Zmień swoje zdjęcie profilowe za pomocą linku URL.</p>
 
             <div className="flex flex-col md:flex-row items-center gap-8">
-              {/* Podgląd Awatara */}
               <div className="relative">
                 <img
                   src={userAvatar}
@@ -79,7 +72,6 @@ export const SettingsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Formularz */}
               <div className="flex-1 w-full space-y-4">
                 <div className="space-y-2">
                   <label htmlFor="avatar-url" className="text-sm font-semibold text-text-primary">

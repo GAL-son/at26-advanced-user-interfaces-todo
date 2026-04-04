@@ -25,7 +25,6 @@ export const TodoItemTailwind: React.FC<TodoItemProps> = ({
           type="checkbox"
           checked={todo.completed}
           onChange={() => onToggle(todo.id)}
-          /* DODANO: dark:border-gray-600 dark:bg-gray-800 */
           className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800 text-brand-main focus:ring-brand-light cursor-pointer transition-all"
         />
       </div>
@@ -50,7 +49,6 @@ export const TodoItemTailwind: React.FC<TodoItemProps> = ({
 
       <button
         onClick={() => onDelete(todo.id)}
-        /* DODANO: hover:dark:bg-error/10 */
         className="p-1.5 text-gray-400 hover:text-error hover:bg-red-50 hover:dark:bg-error/10 rounded-full transition-all active:scale-90"
         aria-label="Usuń zadanie"
       >
