@@ -22,18 +22,23 @@ export const TodoListTailwind: React.FC<TodoListProps> = ({
   }
 
   return (
-    <div className="mt-4 bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-      <ul className="divide-y divide-gray-200 list-none p-0 m-0">
-        {todos.map((todo, idx) => (
+    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {todos.map((todo, idx) => (
+        /* Opakowujemy każdy element w kontener, który ma styl "karty".
+           Dzięki temu unikamy problemów z 'divide-y' przy zmianie kolumn.
+        */
+        <div
+          key={todo.id}
+          className="@container bg-bg-paper border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md"
+        >
           <TodoItemTailwind
-            key={todo.id}
             todo={todo}
             onToggle={onToggle}
             onDelete={onDelete}
             isLast={idx === todos.length - 1}
           />
-        ))}
-      </ul>
+        </div>
+      ))}
     </div>
   );
 };
