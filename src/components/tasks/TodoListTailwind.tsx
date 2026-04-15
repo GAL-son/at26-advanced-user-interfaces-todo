@@ -22,7 +22,7 @@ export const TodoListTailwind: React.FC<TodoListProps> = ({
   }
 
   return (
-    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
       {todos.map((todo, idx) => (
         /* Opakowujemy każdy element w kontener, który ma styl "karty".
            Dzięki temu unikamy problemów z 'divide-y' przy zmianie kolumn.

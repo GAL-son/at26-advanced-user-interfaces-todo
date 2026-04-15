@@ -61,3 +61,9 @@ body {
   transition: background-color 0.3s ease; /* ładne przejście */
 }
 
+.task-card__thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9; 
+  object-fit: cover; 
+}
+
