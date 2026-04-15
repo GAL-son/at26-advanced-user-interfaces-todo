@@ -1,5 +1,14 @@
 @import "tailwindcss";
 @theme {
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+
+  --font-size-fluid-h1: clamp(1.5rem, 1.5vw + 1rem, 2rem);
+  --font-size-fluid-h2: clamp(1.25rem, 1vw + 0.75rem, 1.5rem);
+  --font-size-fluid-body: clamp(0.875rem, 0.3vw + 0.7rem, 1rem);
+  --font-size-fluid-small: clamp(0.625rem, 0.1vw + 0.55rem, 0.75rem);
+
+
   --color-brand-main: #1565C0;
   --color-brand-light: #1E88E5;
   --color-brand-dark: #0D47A1;
@@ -21,7 +30,22 @@
 }
 @variant dark (&:where(.dark, .dark *));
 
+@utility text-fluid-h1 { font-size: var(--font-size-fluid-h1); }
+@utility text-fluid-h2 { font-size: var(--font-size-fluid-h2); }
+@utility text-fluid-body { font-size: var(--font-size-fluid-body); }
+@utility text-fluid-small { font-size: var(--font-size-fluid-small); }
+
 @layer base {
+  h1 { font-size: var(--font-size-fluid-h1); font-weight: 800; }
+  h2 { font-size: var(--font-size-fluid-h2); font-weight: 700; }
+  
+  html, body { 
+    font-size: var(--font-size-fluid-body);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s ease;
+  }
+
   .dark {
     --color-text-muted: #9CA3AF; 
     --color-bg-default: #121212;
@@ -36,3 +60,10 @@ body {
   color: var(--color-text-primary); /* warto dodać taką zmienną */
   transition: background-color 0.3s ease; /* ładne przejście */
 }
+
+.task-card__thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9; 
+  object-fit: cover; 
+}
+

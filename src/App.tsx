@@ -19,8 +19,8 @@ const App: React.FC = () => {
     <Router>
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
-
         <SideBar />
+        
         <Box
           component="main"
           sx={{
@@ -28,6 +28,8 @@ const App: React.FC = () => {
             p: 3,
             bgcolor: "background.default",
             minHeight: "100vh",
+            width: { lg: `calc(100% - ${240}px)` },
+            mt: { xs: 8, lg: 0 },
           }}
         >
           <Routes>

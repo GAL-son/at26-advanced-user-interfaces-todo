@@ -14,7 +14,7 @@ export const TodoInputTailwind: React.FC<TodoInputProps> = ({ onAdd }) => {
   };
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 lg:max-w-2xl mx-auto text-left">
       <h2 className="text-lg font-semibold text-text-primary mb-2 transition-colors">
         Dodaj nowe zadanie
       </h2>
