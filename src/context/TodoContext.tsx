@@ -11,6 +11,8 @@ import { todoReducer } from "../reducers/todoReducer";
 import { getMuiTheme } from "src/theme/muiTheme";
 import { ThemeProvider } from "@mui/material";
 
+import { FullFormData } from "src/components/register/schemas";
+
 interface ThemeContextType {
   theme: "light" | "dark";
   setTheme: (t: "light" | "dark") => void;
@@ -49,6 +51,9 @@ const initialTodos: Todo[] = [
 interface UserContextType {
   userAvatar: string;
   setUserAvatar: (url: string) => void;
+  userData: Partial<FullFormData> | null; // Tu zapiszemy dane z formularza
+  setUserData: (data: FullFormData) => void;
+  isLoggedIn: boolean;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -61,7 +66,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   const [userAvatar, setUserAvatar] = useState<string>(
     "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
   );
+  const [userData, setUserDataState] = useState<FullFormData | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  
   const muiTheme = React.useMemo(() => getMuiTheme(theme), [theme]);
+  const setUserData = (data: FullFormData) => {
+  setUserDataState(data);
+  setIsLoggedIn(true); // Po zapisaniu danych uznajemy, że user jest zalogowany
+};
 
   useEffect(() => {
     console.log("Przełączam klasę CSS na:", theme); // Dodaj tego loga!
@@ -75,7 +87,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
       <ThemeProvider theme={muiTheme}>
-        <UserContext.Provider value={{ userAvatar, setUserAvatar }}>
+        <UserContext.Provider value={{ userAvatar, setUserAvatar, userData, setUserData, isLoggedIn }}>
           <TodoContext.Provider value={{ todos, dispatch }}>
             {children}
           </TodoContext.Provider>
