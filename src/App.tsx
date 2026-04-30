@@ -16,6 +16,13 @@ const App: React.FC = () => {
   return (
     <Router>
       <CssBaseline />
+      <a 
+        href="#main-content" 
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-black font-bold"
+      >
+        Przejdź do treści
+      </a>
+
       <Routes>
         <Route 
           path="/register" 
@@ -26,9 +33,13 @@ const App: React.FC = () => {
           element={
             <ProtectedRoute>
               <Box sx={{ display: "flex" }}>
-                <SideBar />
+                <nav aria-label="Główna nawigacja" className="shrink-0">
+                  <SideBar />
+                </nav>
                 <Box
                   component="main"
+                  id="main-content"
+                  tabIndex={-1}
                   sx={{
                     flexGrow: 1,
                     p: 3,
@@ -36,6 +47,7 @@ const App: React.FC = () => {
                     minHeight: "100vh",
                     width: { lg: `calc(100% - ${240}px)` },
                     mt: { xs: 8, lg: 0 },
+                    outline: 'none'
                   }}
                 >
                   <Routes>

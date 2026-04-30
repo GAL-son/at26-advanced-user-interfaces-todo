@@ -32,7 +32,7 @@ export const Step1: React.FC<Step1Props> = ({ onComplete, defaultValues }) => {
           id="firstName"
           {...register("firstName")}
           aria-invalid={!!errors.firstName}
-          aria-describedby={errors.firstName ? "fn-err" : undefined}
+          aria-describedby={errors.firstName ? "fn-error" : undefined}
           className="p-2 bg-bg-default border border-gray-200 dark:border-gray-700 rounded-(--radius-mui-btn) focus:ring-2 focus:ring-brand-main/20 outline-none"
         />
         {errors.firstName && (
@@ -79,7 +79,7 @@ export const Step1: React.FC<Step1Props> = ({ onComplete, defaultValues }) => {
           type="password"
           {...register("password")}
           aria-invalid={!!errors.password}
-          aria-describedby="pwd-hint"
+          aria-describedby={errors.password ? "pwd-error" : undefined}
           className="p-2 bg-bg-default border border-gray-200 dark:border-gray-700 rounded-(--radius-mui-btn) focus:ring-2 focus:ring-brand-main/20 outline-none"
         />
         {errors.password && (
@@ -96,6 +96,7 @@ export const Step1: React.FC<Step1Props> = ({ onComplete, defaultValues }) => {
           type="password"
           {...register("confirmPassword")}
           aria-invalid={!!errors.confirmPassword}
+          aria-describedby={errors.confirmPassword ? "cpwd-error" : undefined}
           className="p-2 bg-bg-default border border-gray-200 dark:border-gray-700 rounded-(--radius-mui-btn) focus:ring-2 focus:ring-brand-main/20 outline-none"
         />
         {errors.confirmPassword && (

@@ -28,52 +28,58 @@ export const TaskTimeline: React.FC = () => {
   }
 
   return (
-    <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
-      <Typography variant="h6" gutterBottom fontWeight={600}>
-        Ostatnie zadania
-      </Typography>
-
-      <Timeline position="right" sx={{ p: 0 }}>
-        {recentTasks.map((todo, index) => (
-          <TimelineItem key={todo.id}>
-            <TimelineOppositeContent
-              sx={{ m: "auto 0", flex: 0.2 }}
-              align="right"
-              variant="body2"
-              color="text.secondary"
-            >
-              {todos.length - index}
-            </TimelineOppositeContent>
-
-            <TimelineSeparator>
-              <TimelineDot color={todo.completed ? "success" : "primary"}>
-                {todo.completed ? (
-                  <CheckCircleIcon fontSize="small" />
-                ) : (
-                  <AssignmentIcon fontSize="small" />
-                )}
-              </TimelineDot>
-              {index < recentTasks.length - 1 && <TimelineConnector />}
-            </TimelineSeparator>
-
-            <TimelineContent sx={{ py: "12px", px: 2 }}>
-              <Typography
-                variant="body1"
-                component="span"
-                sx={{
-                  textDecoration: todo.completed ? "line-through" : "none",
-                  color: todo.completed ? "text.disabled" : "text.primary",
-                }}
+    <section aria-labelledby="timeline-title">
+      <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
+        <Typography
+          id="timeline-title"
+          variant="h6"
+          gutterBottom
+          fontWeight={600}
+        >
+          Ostatnie zadania
+        </Typography>
+        <Timeline position="right" sx={{ p: 0 }} role="list">
+          {recentTasks.map((todo, index) => (
+            <TimelineItem key={todo.id} role="listitem">
+              <TimelineOppositeContent
+                sx={{ m: "auto 0", flex: 0.2 }}
+                align="right"
+                variant="body2"
+                color="text.secondary"
               >
-                {todo.title}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {todo.completed ? "Zakończono" : "W kolejce"}
-              </Typography>
-            </TimelineContent>
-          </TimelineItem>
-        ))}
-      </Timeline>
-    </Paper>
+                {todos.length - index}
+              </TimelineOppositeContent>
+
+              <TimelineSeparator>
+                <TimelineDot color={todo.completed ? "success" : "primary"}>
+                  {todo.completed ? (
+                    <CheckCircleIcon fontSize="small" aria-hidden="true" />
+                  ) : (
+                    <AssignmentIcon fontSize="small" aria-hidden="true" />
+                  )}
+                </TimelineDot>
+                {index < recentTasks.length - 1 && <TimelineConnector />}
+              </TimelineSeparator>
+
+              <TimelineContent sx={{ py: "12px", px: 2 }}>
+                <Typography
+                  variant="body1"
+                  component="span"
+                  sx={{
+                    textDecoration: todo.completed ? "line-through" : "none",
+                    color: todo.completed ? "text.disabled" : "text.primary",
+                  }}
+                >
+                  {todo.title}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {todo.completed ? "Zakończono" : "W kolejce"}
+                </Typography>
+              </TimelineContent>
+            </TimelineItem>
+          ))}
+        </Timeline>
+      </Paper>
+    </section>
   );
 };

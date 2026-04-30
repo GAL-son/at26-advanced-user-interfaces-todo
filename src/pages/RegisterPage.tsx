@@ -4,8 +4,8 @@ import MultiStepForm from "src/components/register/MutliStepForm";
 
 export const RegisterPage: React.FC = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bg-default p-4">
-      <div className="w-full max-w-2xl">
+    <main className="min-h-screen flex items-center justify-center bg-bg-default p-4">
+      <article className="w-full max-w-2xl">
         <header className="text-center mb-8">
           <h1 className="text-fluid-h1 font-black text-brand-main">
             Dołącz do nas
@@ -16,7 +16,7 @@ export const RegisterPage: React.FC = () => {
         </header>
         
         <MultiStepForm />
-      </div>
-    </div>
+      </article>
+    </main>
   );
 };

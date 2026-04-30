@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { step3Schema, Step3Data, FullFormData } from "./schemas";
-
 import { useUser } from "src/context/TodoContext"; 
 import { useNavigate } from "react-router-dom";
 
@@ -23,48 +22,52 @@ export const Step3 = ({
     formState: { errors, isSubmitting },
   } = useForm<Step3Data>({
     resolver: zodResolver(step3Schema),
-    defaultValues: { rodo: false }, // Ważne: zaczynamy od false
+    defaultValues: { rodo: false },
   });
 
   const onSubmit = async (confirmData: Step3Data) => {
     const finalData = { ...data, ...confirmData };
 
     try {
-      console.log("Łączenie z serwerem...");
       await new Promise((resolve) => setTimeout(resolve, 1500)); 
 
       if (finalData.email === "admin@test.pl") {
         setError("root.serverError", {
-          message: "Istnieje już konto z tym adresem e-mail",
+          message: "Istnieje już konto z tym adresem e-mail. Za chwilę zostaniesz przekierowany do kroku 1.",
         });
-
-        setTimeout(() => resetToStep1(), 2000);
+        setTimeout(() => resetToStep1(), 3000);
         return;
       }
 
-      console.log("Sukces! Zapisuję dane użytkownika:", finalData);
       setUserData(finalData);
-
       navigate("/");
     } catch (e) {
       setError("root.serverError", {
-        message: "Błąd serwera, spróbuj ponownie",
+        message: "Wystąpił błąd serwera. Spróbuj ponownie później.",
       });
     }
   };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="p-4 bg-bg-default rounded-(--radius-mui-card) border border-gray-200 dark:border-gray-800 space-y-2">
-        <h3 className="font-bold text-brand-dark dark:text-brand-light">
+    // Punkt A: Semantyka formy i aria-busy dla stanu ładowania
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" aria-busy={isSubmitting}>
+      
+      {/* Punkt A: Zmieniamy div na sekcję z nagłówkiem */}
+      <section aria-labelledby="summary-title" className="p-4 bg-bg-default rounded-(--radius-mui-card) border border-gray-200 dark:border-gray-800 space-y-2">
+        <h3 id="summary-title" className="font-bold text-brand-dark dark:text-brand-light">
           Podsumowanie:
         </h3>
-        <p className="text-fluid-small">
-          <strong>Email:</strong> {data.email}
-        </p>
-        <p className="text-fluid-small">
-          <strong>Kategorie:</strong> {data.categories?.join(", ")}
-        </p>
-      </div>
+        <dl className="text-fluid-small">
+          <div className="flex gap-2">
+            <dt className="font-bold">Email:</dt>
+            <dd className="m-0">{data.email}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="font-bold">Kategorie:</dt>
+            <dd className="m-0">{data.categories?.join(", ")}</dd>
+          </div>
+        </dl>
+      </section>
 
       <div className="flex flex-col gap-2">
         <div className="flex items-start gap-3">
@@ -72,27 +75,23 @@ export const Step3 = ({
             type="checkbox"
             id="rodo"
             {...register("rodo")}
-            className={`mt-1 w-5 h-5 accent-brand-main ${errors.rodo ? "outline outline-error" : ""}`}
-            aria-required="true"
+            aria-describedby={errors.rodo ? "rodo-error" : undefined}
             aria-invalid={!!errors.rodo}
+            className={`mt-1 w-5 h-5 accent-brand-main ${errors.rodo ? "outline outline-error" : ""}`}
           />
           <label htmlFor="rodo" className="text-fluid-small leading-tight">
-            Akceptuję regulamin oraz przetwarzanie moich danych osobowych
-            zgodnie z RODO. *
+            Akceptuję regulamin oraz przetwarzanie moich danych osobowych zgodnie z RODO. *
           </label>
         </div>
         {errors.rodo && (
-          <span
-            role="alert"
-            className="text-error text-xs font-bold italic ml-8"
-          >
+          <span id="rodo-error" role="alert" className="text-error text-xs font-bold italic ml-8">
             {errors.rodo.message}
           </span>
         )}
       </div>
 
       {errors.root?.serverError && (
-        <div className="p-3 bg-red-50 border border-error text-error rounded text-xs font-bold">
+        <div role="alert" className="p-3 bg-red-50 border border-error text-error rounded text-xs font-bold">
           {errors.root.serverError.message}
         </div>
       )}
