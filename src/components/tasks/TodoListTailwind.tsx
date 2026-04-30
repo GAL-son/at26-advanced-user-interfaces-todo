@@ -22,12 +22,12 @@ export const TodoListTailwind: React.FC<TodoListProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+    <ul
+      className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 list-none p-0 m-0"
+      aria-label="Lista zadań"
+    >
       {todos.map((todo, idx) => (
-        /* Opakowujemy każdy element w kontener, który ma styl "karty".
-           Dzięki temu unikamy problemów z 'divide-y' przy zmianie kolumn.
-        */
-        <div
+        <li
           key={todo.id}
           className="@container bg-bg-paper border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md"
         >
@@ -37,8 +37,8 @@ export const TodoListTailwind: React.FC<TodoListProps> = ({
             onDelete={onDelete}
             isLast={idx === todos.length - 1}
           />
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

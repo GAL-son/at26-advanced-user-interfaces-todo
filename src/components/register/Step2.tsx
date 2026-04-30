@@ -1,9 +1,5 @@
-import {
-  useForm,
-  useFieldArray,
-  Controller,
-  FieldErrors,
-} from "react-hook-form";
+import { useEffect, useRef } from "react";
+import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { step2Schema, Step2Data } from "./schemas";
 
@@ -24,11 +20,10 @@ export const Step2 = ({
   } = useForm<Step2Data>({
     resolver: zodResolver(step2Schema),
     defaultValues: {
-      // Inicjalizujemy wszystko jawnie na starcie
       categories: defaultValues?.categories || [""],
       notifications: {
-        email: defaultValues?.notifications?.email || false, // Inicjacja na false
-        push: defaultValues?.notifications?.push || false, // To naprawi błąd Zoda!
+        email: defaultValues?.notifications?.email || false,
+        push: defaultValues?.notifications?.push || false,
       },
       newsletter: defaultValues?.newsletter || false,
     },
@@ -36,31 +31,57 @@ export const Step2 = ({
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "categories" as never, // Obejście błędu TS, o którym pisałeś wcześniej
+    name: "categories" as never,
   });
 
-  // Funkcja diagnostyczna - jeśli formularz nie przechodzi, zobaczysz błędy w konsoli
-  const onError = (errors: FieldErrors<Step2Data>) => {
-    console.log("Błędy walidacji w kroku 2:", errors);
+  const listAnnouncer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (listAnnouncer.current) {
+      listAnnouncer.current.textContent = `Lista kategorii zawiera ${fields.length} elementów`;
+    }
+  }, [fields.length]);
+
+  const handleAddCategory = () => {
+    append(""); // Dodajemy nową kategorię
+
+    // 2. setTimeout z opóźnieniem 0 "czeka" na zakończenie cyklu renderowania Reacta
+    setTimeout(() => {
+      // 3. Znajdujemy wszystkie inputy kategorii
+      const inputs = document.querySelectorAll('input[name^="categories"]');
+      // 4. Pobieramy ostatni z nich (ten nowo dodany)
+      const lastInput = inputs[inputs.length - 1] as HTMLInputElement;
+
+      // 5. Ustawiamy fokus
+      if (lastInput) {
+        lastInput.focus();
+      }
+    }, 0);
   };
 
   return (
     <form
-      onSubmit={handleSubmit(onComplete, onError)}
+      onSubmit={handleSubmit(onComplete)}
       className="flex flex-col gap-6"
+      noValidate
     >
-      <section>
-        <label className="text-fluid-small font-bold text-brand-dark uppercase block mb-3">
+      <div className="sr-only" aria-live="polite" ref={listAnnouncer} />
+
+      <fieldset className="border-0 p-0 m-0">
+        <legend className="text-fluid-small font-bold text-brand-dark uppercase block mb-3">
           Kategorie zainteresowań (min. 1) *
-        </label>
+        </legend>
 
         <div className="space-y-3">
           {fields.map((field, index) => (
             <div key={field.id} className="flex flex-col gap-1">
               <div className="flex gap-2">
                 <input
-                  // Kluczowe: register musi mieć poprawny format ścieżki
                   {...register(`categories.${index}` as const)}
+                  aria-label={`Kategoria numer ${index + 1}`}
+                  aria-invalid={!!errors.categories?.[index]}
+                  aria-describedby={
+                    errors.categories?.[index] ? `cat-err-${index}` : undefined
+                  }
                   className={`flex-1 p-2 bg-bg-default border rounded-(--radius-mui-btn) ${
                     errors.categories?.[index]
                       ? "border-error"
@@ -72,15 +93,19 @@ export const Step2 = ({
                   <button
                     type="button"
                     onClick={() => remove(index)}
+                    aria-label={`Usuń kategorię numer ${index + 1}`}
                     className="text-error px-2 font-bold"
                   >
                     Usuń
                   </button>
                 )}
               </div>
-              {/* Wyświetlanie błędu dla konkretnego pola w tablicy */}
               {errors.categories?.[index] && (
-                <span className="text-error text-[10px]">
+                <span
+                  id={`cat-err-${index}`}
+                  role="alert"
+                  className="text-error text-[10px]"
+                >
                   {errors.categories[index]?.message}
                 </span>
               )}
@@ -90,20 +115,20 @@ export const Step2 = ({
 
         <button
           type="button"
-          onClick={() => append("")}
+          onClick={handleAddCategory}
           className="mt-3 text-brand-main text-sm font-bold"
         >
           + Dodaj kolejną kategorię
         </button>
+      </fieldset>
 
-        {/* Ogólny błąd tablicy (np. mniej niż 1 element) */}
-        {errors.categories && !Array.isArray(errors.categories) && (
-          <p className="text-error text-xs mt-2">{errors.categories.message}</p>
-        )}
-      </section>
-
-      {/* Controller dla powiadomień */}
-      <section className="space-y-4 p-4 bg-bg-default rounded-lg border border-gray-100">
+      <section
+        aria-labelledby="notif-title"
+        className="space-y-4 p-4 bg-bg-default rounded-lg border border-gray-100"
+      >
+        <h3 id="notif-title" className="text-sm font-bold">
+          Powiadomienia
+        </h3>
         <div className="flex items-center gap-3">
           <Controller
             name="notifications.email"
@@ -115,7 +140,6 @@ export const Step2 = ({
                 checked={field.value}
                 onChange={field.onChange}
                 className="w-5 h-5 accent-brand-main"
-                aria-label="Powiadomienia e-mail"
               />
             )}
           />
@@ -135,7 +159,7 @@ export const Step2 = ({
         </button>
         <button
           type="submit"
-          className="flex-1 bg-brand-main text-white p-3 rounded font-bold hover:bg-brand-dark"
+          className="flex-1 bg-brand-main text-white p-3 rounded font-bold"
         >
           Dalej
         </button>

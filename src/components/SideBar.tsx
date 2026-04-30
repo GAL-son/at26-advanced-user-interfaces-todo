@@ -40,8 +40,11 @@ export const SideBar: React.FC = () => {
   const drawerContent = (
     <div>
       <Toolbar className="flex flex-col py-6 gap-2">
+        {/* Avatar nie niesie treści informacyjnej - aria-hidden="true" */}
         <Avatar
           src={userAvatar}
+          alt="Avatar użytkownika"
+          aria-hidden="true"
           sx={{ width: 64, height: 64, mb: 1, border: "2px solid #1565C0" }}
         />
         <Typography variant="h6" fontWeight={700}>
@@ -49,39 +52,44 @@ export const SideBar: React.FC = () => {
         </Typography>
       </Toolbar>
       <Divider />
-      <List>
-        {menuItems.map((item) => (
-          <ListItem key={item.text} disablePadding>
-            <ListItemButton
-              component={Link}
-              to={item.path}
-              onClick={() => setMobileOpen(false)}
-            >
-              <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+      
+      {/* PUNKT A: Semantyczne oznaczenie nawigacji */}
+      <nav aria-label="Nawigacja główna aplikacji">
+        <List>
+          {menuItems.map((item) => (
+            <ListItem key={item.text} disablePadding>
+              <ListItemButton
+                component={Link}
+                to={item.path}
+                onClick={() => setMobileOpen(false)}
+              >
+                <ListItemIcon aria-hidden="true">{item.icon}</ListItemIcon>
+                <ListItemText primary={item.text} />
+              </ListItemButton>
+            </ListItem>
+          ))}
+        </List>
+      </nav>
     </div>
   );
 
   return (
     <>
-      {/* 1. APP BAR DLA MOBILE (Hamburger) */}
       <AppBar
         position="fixed"
         sx={{
-          display: { lg: "none" }, // Ukryj na desktopie (>1024px wg Twoich wytycznych)
+          display: { lg: "none" },
           bgcolor: "brand.main",
         }}
       >
         <Toolbar>
+          {/* PUNKT B: aria-label dla przycisku ikony */}
           <IconButton
             color="inherit"
             edge="start"
             onClick={handleDrawerToggle}
             sx={{ mr: 2 }}
+            aria-label="Otwórz menu nawigacji"
           >
             <MenuIcon />
           </IconButton>
@@ -91,12 +99,13 @@ export const SideBar: React.FC = () => {
         </Toolbar>
       </AppBar>
 
-      {/* 2. DRAWER MOBILNY (Temporary) */}
+      {/* PUNKT A i B: Label dla Drawera, aby czytnik wiedział, co to za region */}
       <Drawer
         variant="temporary"
         open={mobileOpen}
         onClose={handleDrawerToggle}
-        ModalProps={{ keepMounted: true }} // Lepsza wydajność na mobile
+        ModalProps={{ keepMounted: true }}
+        aria-label="Menu boczne"
         sx={{
           display: { xs: "block", lg: "none" },
           "& .MuiDrawer-paper": { width: drawerWidth, boxSizing: "border-box" },
@@ -105,11 +114,11 @@ export const SideBar: React.FC = () => {
         {drawerContent}
       </Drawer>
 
-      {/* 3. DRAWER DESKTOPOWY (Permanent) */}
       <Drawer
         variant="permanent"
+        aria-label="Menu boczne"
         sx={{
-          display: { xs: "none", lg: "block" }, // Pokaż tylko powyżej 1024px
+          display: { xs: "none", lg: "block" },
           width: drawerWidth,
           flexShrink: 0,
           "& .MuiDrawer-paper": { width: drawerWidth, boxSizing: "border-box" },

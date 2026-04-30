@@ -14,36 +14,40 @@ export const StatsGrid: React.FC = () => {
   const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   return (
-    <Grid container spacing={3}>
-      <Grid size={{ xs: 12, sm: 4 }}>
-        <StatsCard
-          title="Wszystkie zadania"
-          value={total}
-          icon={ListAltIcon}
-          color="primary.main"
-          bgColor="primary.50"
-        />
-      </Grid>
+    <section aria-label="Statystyki zadań">
+      <Grid container spacing={3} role="list">
+        
+        <Grid size={{ xs: 12, sm: 4 }} role="listitem">
+          <StatsCard
+            title="Wszystkie zadania"
+            value={total}
+            icon={ListAltIcon}
+            color="primary.main"
+            bgColor="primary.50"
+          />
+        </Grid>
 
-      <Grid size={{ xs: 12, sm: 4 }}>
-        <StatsCard
-          title="Ukończone"
-          value={completed}
-          icon={CheckCircleOutlineIcon}
-          color="success.main"
-          bgColor="success.light"
-        />
-      </Grid>
+        <Grid size={{ xs: 12, sm: 4 }} role="listitem">
+          <StatsCard
+            title="Ukończone"
+            value={completed}
+            icon={CheckCircleOutlineIcon}
+            color="success.main"
+            bgColor="success.light"
+          />
+        </Grid>
 
-      <Grid size={{ xs: 12, sm: 4 }}>
-        <StatsCard
-          title="Postęp"
-          value={`${progress}%`}
-          icon={TrendingUpIcon}
-          color="warning.main"
-          bgColor="warning.light"
-        />
+        <Grid size={{ xs: 12, sm: 4 }} role="listitem">
+          <StatsCard
+            title="Postęp"
+            value={`${progress}%`}
+            icon={TrendingUpIcon}
+            color="warning.main"
+            bgColor="warning.light"
+          />
+        </Grid>
+        
       </Grid>
-    </Grid>
+    </section>
   );
 };

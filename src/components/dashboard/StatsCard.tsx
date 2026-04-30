@@ -1,7 +1,6 @@
 import React from 'react';
 import { Card, CardContent, Typography, Box, Avatar } from '@mui/material';
 import { SvgIconComponent } from '@mui/icons-material';
-
 interface StatsCardProps {
   title: string;
   value: string | number;
@@ -18,7 +17,11 @@ export const StatsCard: React.FC<StatsCardProps> = ({
   bgColor 
 }) => {
   return (
-    <Card variant="outlined" sx={{ height: '100%' }}>
+    <Card 
+      variant="outlined" 
+      sx={{ height: '100%' }} 
+      aria-label={`${title}: ${value}`}
+    >
       <CardContent>
         <Box sx={{ 
           display: 'flex', 
@@ -43,7 +46,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
               boxShadow: 1
             }}
           >
-            <Icon fontSize="medium" />
+            <Icon fontSize="medium" aria-hidden="true" />
           </Avatar>
         </Box>
       </CardContent>
